@@ -457,7 +457,7 @@ a { color: var(--ink); text-decoration: none; transition: color 0.15s; }
 
 /* covers that must show the whole image (e.g. title art with text near the edges) */
 .cover.natural { height: auto; }
-.cover.natural img { height: auto; }
+.cover.natural img { height: auto; display: block; }
 
 .cover.blank {
   display: flex;

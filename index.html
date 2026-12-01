@@ -158,15 +158,28 @@
         </div>
       </article>
       <article class="slide" aria-roledescription="slide" aria-label="2 of 4">
-        <a class="cover" href="images/folio-cover.svg"><img src="images/folio-cover.svg" alt="Illustration: a messy pile of lecture PDFs sorted by AI into named topic folders" loading="lazy"></a>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/D6o_eOWK01Y" title="Folio demo video" loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
         <div class="slide-body">
           <div class="slide-head">
             <h3>Folio</h3>
             <span class="row-date">Oct 2026</span>
           </div>
           <p class="slide-sub">AI document organizer &middot; <span class="label">CSCE 289: GenAI for Engineers</span></p>
-          <p>Sorts a messy folder of lecture PDFs into named topic folders. It embeds slide text and figure descriptions, clusters them with scikit-learn, and has an LLM name each folder. A C-backed PDF parser cut extraction from 8&nbsp;s to under 1&nbsp;s per deck, and batching images behind a cache cut vision API calls by up to 6&times;.</p>
-          <p class="tags">Python &middot; Flask &middot; scikit-learn &middot; LLM APIs</p>
+          <p>Turns a messy folder of PDFs into tidy, named topic folders. It extracts slide text, has Gemini describe the figures, embeds everything locally with all-MiniLM-L6-v2, groups files with agglomerative clustering, and has Gemini name each folder. A Flask web app shows live progress, then lets you rename folders, move files, and download a sorted ZIP. Batching figures and running requests in parallel made sorting 8 new files about 4&times; faster (49&nbsp;s to 12&nbsp;s), and cached decks load in under a second.</p>
+          <a class="pipeline" href="images/folio-pipeline-deck.png"><img src="images/folio-pipeline-deck.png" alt="Folio pipeline: extract slide text, describe figures, embeddings, clustering, LLM naming, review in the web app" loading="lazy"></a>
+          <div class="thumbs">
+            <a href="images/folio-title.jpg"><img src="images/folio-title.jpg" alt="Folio showcase title slide with the Folio app's upload screen" loading="lazy"></a>
+            <a href="images/folio-problem.jpg"><img src="images/folio-problem.jpg" alt="Showcase slide: the problem and why we built Folio" loading="lazy"></a>
+            <a href="images/folio-approach.jpg"><img src="images/folio-approach.jpg" alt="Showcase slide: Folio's pipeline and approach" loading="lazy"></a>
+            <a href="images/folio-stack.jpg"><img src="images/folio-stack.jpg" alt="Showcase slide: Folio's stack" loading="lazy"></a>
+            <a href="images/folio-github.jpg"><img src="images/folio-github.jpg" alt="Showcase slide: the GitHub repository and how to run Folio locally" loading="lazy"></a>
+            <a href="images/folio-limitations.jpg"><img src="images/folio-limitations.jpg" alt="Showcase slide: limitations and future improvements" loading="lazy"></a>
+          </div>
+          <p class="tags">Python &middot; Flask &middot; Gemini API &middot; sentence-transformers &middot; scikit-learn &middot; PyMuPDF</p>
           <a class="repo" href="https://github.com/rayyan429/folio" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </div>
       </article>
