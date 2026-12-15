@@ -139,9 +139,6 @@
         <p>Extended a single-cycle LEGv8 CPU into a 5-stage pipeline with forwarding, load-use hazard detection, branches resolved in ID, and a 64-entry 2-bit branch predictor, plus new MUL, LSL, LSR and CBNZ instructions. Every version matches a Python instruction-set simulator on every register and memory write across all 11 test programs. Across about 30,000 benchmark instructions, the final design runs 1.78&times; faster than the no-forwarding pipeline (CPI 2.40 to 1.35), with forwarding cutting data-hazard stalls by 88% and the predictor reaching 87.5% accuracy.</p>
         <div class="thumbs">
           <a href="images/cpu-cpi.png"><img src="images/cpu-cpi.png" alt="CPI by design version on three benchmarks" loading="lazy"></a>
-          <a href="images/cpu-forwarding.png"><img src="images/cpu-forwarding.png" alt="Waveform: MUL gets both inputs forwarded from EX/MEM and MEM/WB without stalling" loading="lazy"></a>
-          <a href="images/cpu-load-use.png"><img src="images/cpu-load-use.png" alt="Waveform: load-use hazards each cost exactly one stall cycle" loading="lazy"></a>
-          <a href="images/cpu-branch.png"><img src="images/cpu-branch.png" alt="Waveform: the 2-bit branch predictor learning a CBNZ loop" loading="lazy"></a>
           <a href="images/cpu-breakdown.png"><img src="images/cpu-breakdown.png" alt="CPI breakdown: base, data-hazard stalls and branch penalty for each design version" loading="lazy"></a>
         </div>
         <p class="tags">Verilog &middot; Icarus Verilog &middot; GTKWave &middot; Python &middot; Digital Design &middot; Computer Architecture</p>
