@@ -127,17 +127,18 @@
       <div class="projects">
       <details class="proj">
         <summary>
-          <img class="proj-thumb" src="images/cpu-thumb.jpg" alt="" loading="lazy">
+          <img class="proj-thumb" src="images/cpu-datapath.png" alt="" loading="lazy">
           <span class="row-main">
             <span class="row-title">LEGv8 Pipelined CPU</span>
-            <span class="row-sub">5-stage pipelined processor in Verilog &middot; <span class="label">ECEN 350, extended independently</span></span>
+            <span class="row-sub">5-stage pipelined processor in Verilog</span>
           </span>
           <span class="row-date">Aug 2026 &ndash; Dec 2026</span>
         </summary>
         <div class="proj-body">
-      <a class="media natural" href="images/cpu-cpi.png"><img src="images/cpu-cpi.png" alt="Bar chart: CPI by design version on three benchmarks, dropping from about 2.4 without forwarding to about 1.35 with forwarding, branches in ID and a predictor" loading="lazy"></a>
+      <a class="media natural" href="images/cpu-datapath.png"><img src="images/cpu-datapath.png" alt="Single-cycle LEGv8 datapath with the control unit and its control signals" loading="lazy"></a>
         <p>Extended a single-cycle LEGv8 CPU into a 5-stage pipeline with forwarding, load-use hazard detection, branches resolved in ID, and a 64-entry 2-bit branch predictor, plus new MUL, LSL, LSR and CBNZ instructions. Every version is checked write by write against a Python instruction-set simulator, passing all 11 test programs. Across about 30,000 benchmark instructions, the final design runs 1.78&times; faster than the no-forwarding pipeline (CPI 2.40 to 1.35), with forwarding cutting data-hazard stalls by 88% and the predictor reaching 87.5% accuracy. An FPGA build on the Zybo Z7-10 is in progress.</p>
         <div class="thumbs">
+          <a href="images/cpu-cpi.png"><img src="images/cpu-cpi.png" alt="CPI by design version on three benchmarks" loading="lazy"></a>
           <a href="images/cpu-forwarding.png"><img src="images/cpu-forwarding.png" alt="Waveform: MUL gets both inputs forwarded from EX/MEM and MEM/WB without stalling" loading="lazy"></a>
           <a href="images/cpu-load-use.png"><img src="images/cpu-load-use.png" alt="Waveform: load-use hazards each cost exactly one stall cycle" loading="lazy"></a>
           <a href="images/cpu-branch.png"><img src="images/cpu-branch.png" alt="Waveform: the 2-bit branch predictor learning a CBNZ loop" loading="lazy"></a>
@@ -149,7 +150,7 @@
       </details>
       <details class="proj">
         <summary>
-          <img class="proj-thumb" src="images/bingo-thumb.jpg" alt="" loading="lazy">
+          <img class="proj-thumb" src="images/bingo-team.jpg" alt="" loading="lazy">
           <span class="row-main">
             <span class="row-title">BinGo</span>
             <span class="row-sub">AI waste-sorting station &middot; <span class="label">TidalByte Hackathon</span></span>
