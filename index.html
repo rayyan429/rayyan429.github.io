@@ -139,9 +139,9 @@
         <p>Started from a single-cycle LEGv8 CPU built in ECEN 350: Computer Architecture, then redesigned it as a 5-stage pipeline with forwarding, load-use hazard detection, branches resolved in ID, and a 64-entry 2-bit branch predictor, plus new MUL, LSL, LSR and CBNZ instructions. Wrote isolated unit testbenches for each module and full-core integration tests against a Python reference model, with every version passing all 11 test programs. Across about 30,000 benchmark instructions, the final design runs 1.78&times; faster than the no-forwarding pipeline (CPI 2.40 to 1.35), with forwarding cutting data-hazard stalls by 88% and the predictor reaching 87.5% accuracy.</p>
         <div class="thumbs">
           <a href="images/cpu-pipeline.png"><img src="images/cpu-pipeline.png" alt="Block diagram of the final design: branch predictor in IF, branch unit in ID, forwarding paths, hazard detection stall and flush" loading="lazy"></a>
+          <a href="images/cpu-datapath.png"><img src="images/cpu-datapath.png" alt="Single-cycle LEGv8 datapath with the control unit and its control signals" loading="lazy"></a>
           <a href="images/cpu-cpi.png"><img src="images/cpu-cpi.png" alt="CPI by design version on three benchmarks" loading="lazy"></a>
           <a href="images/cpu-breakdown.png"><img src="images/cpu-breakdown.png" alt="CPI breakdown: base, data-hazard stalls and branch penalty for each design version" loading="lazy"></a>
-          <a href="images/cpu-datapath.png"><img src="images/cpu-datapath.png" alt="Single-cycle LEGv8 datapath with the control unit and its control signals" loading="lazy"></a>
         </div>
         <p class="tags">Verilog &middot; Icarus Verilog &middot; GTKWave &middot; Python &middot; Digital Design &middot; Computer Architecture</p>
         <a class="repo" href="https://github.com/rayyan429/LEGv8-Pipelined-CPU" target="_blank" rel="noopener">View on GitHub &rarr;</a>
