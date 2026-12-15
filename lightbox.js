@@ -27,7 +27,7 @@
 
   function open(link) {
     // the photos that belong to the same project slide (or section) form one group
-    var scope = link.closest(".slide") || link.closest("section") || document;
+    var scope = link.closest(".proj") || link.closest("section") || document;
     group = Array.prototype.filter.call(
       scope.querySelectorAll('a[href^="images/"]'),
       function (a) { return /\.(jpe?g|png|svg|webp|gif)$/i.test(a.getAttribute("href")); }

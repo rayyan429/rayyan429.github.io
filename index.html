@@ -123,107 +123,132 @@
 
     <!-- PROJECTS -->
     <section id="projects">
-      <div class="proj-head">
-        <h2>Projects</h2>
-        <div class="proj-nav">
-          <button class="nav-btn" data-dir="-1" aria-label="Previous project">&larr;</button>
-          <span class="counter"><span id="proj-i">1</span> / 4</span>
-          <button class="nav-btn" data-dir="1" aria-label="Next project">&rarr;</button>
+      <h2>Projects</h2>
+      <div class="projects">
+      <details class="proj">
+        <summary>
+          <img class="proj-thumb" src="images/cpu-cpi.png" alt="" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">LEGv8 Pipelined CPU</span>
+            <span class="row-sub">5-stage pipelined processor in Verilog &middot; <span class="label">ECEN 350, extended independently</span></span>
+          </span>
+          <span class="row-date current">Fall 2026 &ndash; Present</span>
+        </summary>
+        <div class="proj-body">
+      <a class="media natural" href="images/cpu-cpi.png"><img src="images/cpu-cpi.png" alt="Bar chart: CPI by design version on three benchmarks, dropping from about 2.4 without forwarding to about 1.35 with forwarding, branches in ID and a predictor" loading="lazy"></a>
+        <p>Extended a single-cycle LEGv8 CPU into a 5-stage pipeline with forwarding, load-use hazard detection, branches resolved in ID, and a 64-entry 2-bit branch predictor, plus new MUL, LSL, LSR and CBNZ instructions. Every version is checked write by write against a Python instruction-set simulator, passing all 11 test programs. Across about 30,000 benchmark instructions, the final design runs 1.78&times; faster than the no-forwarding pipeline (CPI 2.40 to 1.35), with forwarding cutting data-hazard stalls by 88% and the predictor reaching 87.5% accuracy. An FPGA build on the Zybo Z7-10 is in progress.</p>
+        <div class="thumbs">
+          <a href="images/cpu-forwarding.png"><img src="images/cpu-forwarding.png" alt="Waveform: MUL gets both inputs forwarded from EX/MEM and MEM/WB without stalling" loading="lazy"></a>
+          <a href="images/cpu-load-use.png"><img src="images/cpu-load-use.png" alt="Waveform: load-use hazards each cost exactly one stall cycle" loading="lazy"></a>
+          <a href="images/cpu-branch.png"><img src="images/cpu-branch.png" alt="Waveform: the 2-bit branch predictor learning a CBNZ loop" loading="lazy"></a>
+          <a href="images/cpu-breakdown.png"><img src="images/cpu-breakdown.png" alt="CPI breakdown: base, data-hazard stalls and branch penalty for each design version" loading="lazy"></a>
         </div>
+        <p class="tags">Verilog &middot; Icarus Verilog &middot; GTKWave &middot; Python &middot; Computer Architecture</p>
+        <a class="repo" href="https://github.com/rayyan429/LEGv8-Pipelined-CPU" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </details>
+      <details class="proj">
+        <summary>
+          <img class="proj-thumb" src="images/bingo-station.jpg" alt="" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">BinGo</span>
+            <span class="row-sub">AI waste-sorting station &middot; <span class="label">TidalByte Hackathon</span></span>
+          </span>
+          <span class="row-date">Nov 2026</span>
+        </summary>
+        <div class="proj-body">
+      <div class="media video">
+        <iframe src="https://www.youtube-nocookie.com/embed/p10_DOg85o4" title="BinGo demo video" loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-
-      <div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Projects">
-      <article class="slide" aria-roledescription="slide" aria-label="1 of 4">
-        <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/p10_DOg85o4" title="BinGo demo video" loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p>A waste-sorting station that tells you which bin an item goes in as you're throwing it away. An open-vocabulary YOLOE model recognizes the item from a webcam and votes over 5 frames, then the laptop sends one word over UART to an STM32 Nucleo, which shows the bin on an LCD with a green, white, or red LED. If the laptop goes quiet for 1.5&nbsp;s, the board shows "Laptop offline" instead of a stale answer.</p>
+        <a class="pipeline" href="images/bingo-pipeline.png"><img src="images/bingo-pipeline.png" alt="BinGo pipeline: webcam, YOLOE-26 on the GPU, category vote, USB serial link, STM32 Nucleo, LCD and LEDs" loading="lazy"></a>
+        <div class="thumbs">
+          <a href="images/bingo-station.jpg"><img src="images/bingo-station.jpg" alt="BinGo station with the STM32 Nucleo, LEDs, and LCD reading 'Show an item to the camera'" loading="lazy"></a>
+          <a href="images/bingo-wiring.jpg"><img src="images/bingo-wiring.jpg" alt="Top-down view of the BinGo breadboard wiring and LCD" loading="lazy"></a>
+          <a href="images/bingo-offline.jpg"><img src="images/bingo-offline.jpg" alt="BinGo fail-safe: LCD showing 'Laptop offline'" loading="lazy"></a>
+          <a href="images/bingo-team.jpg"><img src="images/bingo-team.jpg" alt="The BinGo team at the TidalByte Hackathon" loading="lazy"></a>
         </div>
-        <div class="slide-body">
-          <div class="slide-head">
-            <h3>BinGo</h3>
-            <span class="row-date">Nov 2026</span>
-          </div>
-          <p class="slide-sub">AI waste-sorting station &middot; <span class="label">TidalByte Hackathon</span></p>
-          <p>A waste-sorting station that tells you which bin an item goes in as you're throwing it away. An open-vocabulary YOLOE model recognizes the item from a webcam and votes over 5 frames, then the laptop sends one word over UART to an STM32 Nucleo, which shows the bin on an LCD with a green, white, or red LED. If the laptop goes quiet for 1.5&nbsp;s, the board shows "Laptop offline" instead of a stale answer.</p>
-          <a class="pipeline" href="images/bingo-pipeline.png"><img src="images/bingo-pipeline.png" alt="BinGo pipeline: webcam, YOLOE-26 on the GPU, category vote, USB serial link, STM32 Nucleo, LCD and LEDs" loading="lazy"></a>
-          <div class="thumbs">
-            <a href="images/bingo-station.jpg"><img src="images/bingo-station.jpg" alt="BinGo station with the STM32 Nucleo, LEDs, and LCD reading 'Show an item to the camera'" loading="lazy"></a>
-            <a href="images/bingo-wiring.jpg"><img src="images/bingo-wiring.jpg" alt="Top-down view of the BinGo breadboard wiring and LCD" loading="lazy"></a>
-            <a href="images/bingo-offline.jpg"><img src="images/bingo-offline.jpg" alt="BinGo fail-safe: LCD showing 'Laptop offline'" loading="lazy"></a>
-            <a href="images/bingo-team.jpg"><img src="images/bingo-team.jpg" alt="The BinGo team at the TidalByte Hackathon" loading="lazy"></a>
-          </div>
-          <p class="tags">Python &middot; YOLOE &middot; OpenCV &middot; STM32 &middot; C++ &middot; UART</p>
-          <a class="repo" href="https://github.com/rayyan429/BinGo" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        <p class="tags">Python &middot; YOLOE &middot; OpenCV &middot; STM32 &middot; C++ &middot; UART</p>
+        <a class="repo" href="https://github.com/rayyan429/BinGo" target="_blank" rel="noopener">View on GitHub &rarr;</a>
         </div>
-      </article>
-      <article class="slide" aria-roledescription="slide" aria-label="2 of 4">
-        <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/D6o_eOWK01Y" title="Folio demo video" loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <div class="slide-body">
-          <div class="slide-head">
-            <h3>Folio</h3>
-            <span class="row-date">Oct 2026</span>
-          </div>
-          <p class="slide-sub">AI document organizer &middot; <span class="label">CSCE 289: GenAI for Engineers</span></p>
-          <p>Turns a messy folder of PDFs into tidy, named topic folders. It extracts slide text, has Gemini describe the figures, embeds everything locally with all-MiniLM-L6-v2, groups files with agglomerative clustering, and has Gemini name each folder. A Flask web app shows live progress, then lets you rename folders, move files, and download a sorted ZIP. Batching figures and running requests in parallel made sorting 8 new files about 4&times; faster (49&nbsp;s to 12&nbsp;s), and cached decks load in under a second.</p>
-          <div class="thumbs">
-            <a href="images/folio-title.jpg"><img src="images/folio-title.jpg" alt="Folio showcase title slide with the Folio app's upload screen" loading="lazy"></a>
-            <a href="images/folio-problem.jpg"><img src="images/folio-problem.jpg" alt="Showcase slide: the problem and why we built Folio" loading="lazy"></a>
-            <a href="images/folio-approach.jpg"><img src="images/folio-approach.jpg" alt="Showcase slide: Folio's pipeline and approach" loading="lazy"></a>
-            <a href="images/folio-stack.jpg"><img src="images/folio-stack.jpg" alt="Showcase slide: Folio's stack" loading="lazy"></a>
-            <a href="images/folio-github.jpg"><img src="images/folio-github.jpg" alt="Showcase slide: the GitHub repository and how to run Folio locally" loading="lazy"></a>
-            <a href="images/folio-limitations.jpg"><img src="images/folio-limitations.jpg" alt="Showcase slide: limitations and future improvements" loading="lazy"></a>
-          </div>
-          <p class="tags">Python &middot; Flask &middot; Gemini API &middot; sentence-transformers &middot; scikit-learn &middot; PyMuPDF</p>
-          <a class="repo" href="https://github.com/rayyan429/folio" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </div>
-      </article>
-      <article class="slide" aria-roledescription="slide" aria-label="3 of 4">
-        <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/_zRIb_P-Usw" title="AFTERSHOCK simulation video" loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <div class="slide-body">
-          <div class="slide-head">
-            <h3>AFTERSHOCK</h3>
-            <span class="row-date">Oct 2026</span>
-          </div>
-          <p class="slide-sub">Aftershock risk monitor &middot; <span class="label">IEEE TAMU Technothon</span></p>
-          <p>Simulates natural-disaster aftershocks from two MPU-6050 IMUs sampled at 50&nbsp;Hz, with a live dashboard that plots the IMU data in real time. The circuit connects both IMUs and an LCD on a shared I2C bus with LED and buzzer alerts. A 30-tree random forest running on the Arduino UNO Q rates each aftershock as baseline, low, medium, or high risk from six ground-motion features, including peak ground acceleration, Arias intensity, and CAV, using safety-biased thresholds that flag high risk at just 35% confidence. I also created a 3D model of the Texas A&amp;M campus that simulates damage across 4 districts and closes up to 8 crossings by severity to isolate unsafe areas.</p>
-          <div class="thumbs">
-            <a href="images/aftershock-title.jpg"><img src="images/aftershock-title.jpg" alt="AFTERSHOCK title art: an illustrated damaged stadium at Texas A&amp;M" loading="lazy"></a>
-            <a href="images/aftershock-circuit.jpg"><img src="images/aftershock-circuit.jpg" alt="Circuit diagram: two IMUs and an LCD on a shared I2C bus to the UNO Q, plus an RGB LED" loading="lazy"></a>
-            <a href="images/aftershock-model.jpg"><img src="images/aftershock-model.jpg" alt="Slide explaining the random forest that rates each College Station district" loading="lazy"></a>
-            <a href="images/aftershock-breadboard.jpg"><img src="images/aftershock-breadboard.jpg" alt="AFTERSHOCK breadboard with the Arduino UNO Q, two IMUs, and LEDs" loading="lazy"></a>
-            <a href="images/aftershock-demo.jpg"><img src="images/aftershock-demo.jpg" alt="AFTERSHOCK demo: campus model with damaged buildings, the UNO Q circuit, and the live 3D twin and dashboard on a laptop" loading="lazy"></a>
-          </div>
-          <p class="tags">C &middot; Python &middot; Flask &middot; Arduino UNO Q (STM32U585) &middot; I2C</p>
-          <a class="repo" href="https://github.com/junyuxu2006/aftershock" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </div>
-      </article>
-      <article class="slide" aria-roledescription="slide" aria-label="4 of 4">
-        <a class="cover" href="images/swrm-poster-full.jpg"><img src="images/swrm-poster-full.jpg" alt="SWRM showcase poster" loading="lazy"></a>
-        <div class="slide-body">
-          <div class="slide-head">
-            <h3>SWRM UWB Positioning</h3>
-            <span class="row-date current">Sep 2026 &ndash; Present</span>
-          </div>
-          <p class="slide-sub">Indoor positioning for a robot swarm &middot; <span class="label">TURTLE Robotics</span></p>
-          <p>Ultra-wideband (UWB) indoor positioning for SWRM, a swarm of robots with 64&times;64 LED panels that move together to put on light shows. Ported ESP32 ranging firmware to Ai-Thinker BU03 (DW3000) modules for a 3-anchor, 1-tag setup, and wrote a closed-form C++ trilateration solver that rejects colinear anchor layouts, holding position error within 1&nbsp;mm on exact ranges and 15&nbsp;cm under noise in unit tests. A 20&nbsp;Hz Python live plotter with a demo mode lets the team test the pipeline before the boards are wired, and hardware testing is next.</p>
-          <div class="thumbs">
-            <a href="images/swrm-trilateration.png"><img src="images/swrm-trilateration.png" alt="Live UWB trilateration plot: three anchors, distance circles, and the solved tag position with the math" loading="lazy"></a>
-          </div>
-          <p class="tags">C++ &middot; ESP32 &middot; DW3000 UWB &middot; PlatformIO &middot; Python</p>
-          <a class="repo" href="https://github.com/rayyan429/swrm-uwb" target="_blank" rel="noopener">View on GitHub &rarr;</a>
-        </div>
-      </article>
+      </details>
+      <details class="proj">
+        <summary>
+          <img class="proj-thumb" src="images/folio-title.jpg" alt="" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">Folio</span>
+            <span class="row-sub">AI document organizer &middot; <span class="label">CSCE 289: GenAI for Engineers</span></span>
+          </span>
+          <span class="row-date">Oct 2026</span>
+        </summary>
+        <div class="proj-body">
+      <div class="media video">
+        <iframe src="https://www.youtube-nocookie.com/embed/D6o_eOWK01Y" title="Folio demo video" loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <div class="dots"><button aria-label="Go to project 1"></button><button aria-label="Go to project 2"></button><button aria-label="Go to project 3"></button><button aria-label="Go to project 4"></button></div>
+        <p>Turns a messy folder of PDFs into tidy, named topic folders. It extracts slide text, has Gemini describe the figures, embeds everything locally with all-MiniLM-L6-v2, groups files with agglomerative clustering, and has Gemini name each folder. A Flask web app shows live progress, then lets you rename folders, move files, and download a sorted ZIP. Batching figures and running requests in parallel made sorting 8 new files about 4&times; faster (49&nbsp;s to 12&nbsp;s), and cached decks load in under a second.</p>
+        <div class="thumbs">
+          <a href="images/folio-title.jpg"><img src="images/folio-title.jpg" alt="Folio showcase title slide with the Folio app's upload screen" loading="lazy"></a>
+          <a href="images/folio-problem.jpg"><img src="images/folio-problem.jpg" alt="Showcase slide: the problem and why we built Folio" loading="lazy"></a>
+          <a href="images/folio-approach.jpg"><img src="images/folio-approach.jpg" alt="Showcase slide: Folio's pipeline and approach" loading="lazy"></a>
+          <a href="images/folio-stack.jpg"><img src="images/folio-stack.jpg" alt="Showcase slide: Folio's stack" loading="lazy"></a>
+          <a href="images/folio-github.jpg"><img src="images/folio-github.jpg" alt="Showcase slide: the GitHub repository and how to run Folio locally" loading="lazy"></a>
+          <a href="images/folio-limitations.jpg"><img src="images/folio-limitations.jpg" alt="Showcase slide: limitations and future improvements" loading="lazy"></a>
+        </div>
+        <p class="tags">Python &middot; Flask &middot; Gemini API &middot; sentence-transformers &middot; scikit-learn &middot; PyMuPDF</p>
+        <a class="repo" href="https://github.com/rayyan429/folio" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </details>
+      <details class="proj">
+        <summary>
+          <img class="proj-thumb" src="images/aftershock-title.jpg" alt="" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">AFTERSHOCK</span>
+            <span class="row-sub">Aftershock risk monitor &middot; <span class="label">IEEE TAMU Technothon</span></span>
+          </span>
+          <span class="row-date">Oct 2026</span>
+        </summary>
+        <div class="proj-body">
+      <div class="media video">
+        <iframe src="https://www.youtube-nocookie.com/embed/_zRIb_P-Usw" title="AFTERSHOCK simulation video" loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+        <p>Simulates natural-disaster aftershocks from two MPU-6050 IMUs sampled at 50&nbsp;Hz, with a live dashboard that plots the IMU data in real time. The circuit connects both IMUs and an LCD on a shared I2C bus with LED and buzzer alerts. A 30-tree random forest running on the Arduino UNO Q rates each aftershock as baseline, low, medium, or high risk from six ground-motion features, including peak ground acceleration, Arias intensity, and CAV, using safety-biased thresholds that flag high risk at just 35% confidence. I also created a 3D model of the Texas A&amp;M campus that simulates damage across 4 districts and closes up to 8 crossings by severity to isolate unsafe areas.</p>
+        <div class="thumbs">
+          <a href="images/aftershock-title.jpg"><img src="images/aftershock-title.jpg" alt="AFTERSHOCK title art: an illustrated damaged stadium at Texas A&amp;M" loading="lazy"></a>
+          <a href="images/aftershock-circuit.jpg"><img src="images/aftershock-circuit.jpg" alt="Circuit diagram: two IMUs and an LCD on a shared I2C bus to the UNO Q, plus an RGB LED" loading="lazy"></a>
+          <a href="images/aftershock-model.jpg"><img src="images/aftershock-model.jpg" alt="Slide explaining the random forest that rates each College Station district" loading="lazy"></a>
+          <a href="images/aftershock-breadboard.jpg"><img src="images/aftershock-breadboard.jpg" alt="AFTERSHOCK breadboard with the Arduino UNO Q, two IMUs, and LEDs" loading="lazy"></a>
+          <a href="images/aftershock-demo.jpg"><img src="images/aftershock-demo.jpg" alt="AFTERSHOCK demo: campus model with damaged buildings, the UNO Q circuit, and the live 3D twin and dashboard on a laptop" loading="lazy"></a>
+        </div>
+        <p class="tags">C &middot; Python &middot; Flask &middot; Arduino UNO Q (STM32U585) &middot; I2C</p>
+        <a class="repo" href="https://github.com/junyuxu2006/aftershock" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </details>
+      <details class="proj">
+        <summary>
+          <img class="proj-thumb" src="images/swrm-poster-full.jpg" alt="" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">SWRM UWB Positioning</span>
+            <span class="row-sub">Indoor positioning for a robot swarm &middot; <span class="label">TURTLE Robotics</span></span>
+          </span>
+          <span class="row-date current">Sep 2026 &ndash; Present</span>
+        </summary>
+        <div class="proj-body">
+      <a class="media" href="images/swrm-poster-full.jpg"><img src="images/swrm-poster-full.jpg" alt="SWRM showcase poster" loading="lazy"></a>
+        <p>Ultra-wideband (UWB) indoor positioning for SWRM, a swarm of robots with 64&times;64 LED panels that move together to put on light shows. Ported ESP32 ranging firmware to Ai-Thinker BU03 (DW3000) modules for a 3-anchor, 1-tag setup, and wrote a closed-form C++ trilateration solver that rejects colinear anchor layouts, holding position error within 1&nbsp;mm on exact ranges and 15&nbsp;cm under noise in unit tests. A 20&nbsp;Hz Python live plotter with a demo mode lets the team test the pipeline before the boards are wired, and hardware testing is next.</p>
+        <div class="thumbs">
+          <a href="images/swrm-trilateration.png"><img src="images/swrm-trilateration.png" alt="Live UWB trilateration plot: three anchors, distance circles, and the solved tag position with the math" loading="lazy"></a>
+        </div>
+        <p class="tags">C++ &middot; ESP32 &middot; DW3000 UWB &middot; PlatformIO &middot; Python</p>
+        <a class="repo" href="https://github.com/rayyan429/swrm-uwb" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </details>
+      </div>
     </section>
 
   </main>
@@ -245,7 +270,7 @@
     </div>
   </footer>
 
-  <script src="carousel.js"></script>
+  <script src="projects.js"></script>
   <script src="lightbox.js"></script>
 </body>
 </html>
